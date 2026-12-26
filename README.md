@@ -19,8 +19,6 @@ It combines quality signals, risk data, and weighted checklists into a single tr
 
 ![Metrics Dashboard](screenshots/dashboard-metrics-professional.jpg)
 
-![Professional Dashboard](screenshots/dashboard-professional.jpg)
-
 ---
 
 ## Why it matters
@@ -47,11 +45,14 @@ Built from real release ownership experience as a QA Lead & Project Manager.
 
 ## Quick Start
 
+**Interactive demo** (no install):
 ```bash
-# Visual demo
 open index.html
+```
+Switch between Healthy (GO), Conditional, and Critical Bugs (NO-GO) scenarios. The score and evidence update live.
 
-# Run the engine
+**Run the TypeScript engine:**
+```bash
 npm install
 npx ts-node src/index.ts
 ```
