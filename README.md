@@ -15,6 +15,10 @@ It combines quality signals, risk data, and weighted checklists into a single tr
 
 ## Screenshots
 
+![Professional GO Dashboard](screenshots/dashboard-go-professional.jpg)
+
+![Metrics Dashboard](screenshots/dashboard-metrics-professional.jpg)
+
 ![Professional Dashboard](screenshots/dashboard-professional.jpg)
 
 ---
