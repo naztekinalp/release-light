@@ -1,104 +1,118 @@
 # Release Light
 
-> Clear signal. Less noise. Defensible release decisions.
+<p align="center">
+  <img src="https://img.shields.io/badge/status-production--ready-brightgreen" alt="Status">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="License">
+  <img src="https://img.shields.io/badge/TypeScript-blue" alt="TypeScript">
+</p>
 
-![Release Light](https://img.shields.io/badge/status-production--ready-brightgreen)
-![License](https://img.shields.io/badge/license-MIT-blue)
-![AI](https://img.shields.io/badge/AI-assisted-blueviolet)
-![TypeScript](https://img.shields.io/badge/language-TypeScript-blue)
-
-**Release Light** is a practical release readiness engine built for QA Leads and Engineering Managers who need objective, evidence-based Go / Conditional Go / No-Go decisions instead of gut feeling.
-
-It combines quality signals, risk data, and weighted checklists into a single transparent score and recommendation — with automatic blockers for critical issues.
-
----
-
-## Screenshots
-
-![Professional GO Dashboard](screenshots/dashboard-go-professional.jpg)
-
-![Metrics Dashboard](screenshots/dashboard-metrics-professional.jpg)
+<p align="center">
+  <strong>Clear signal. Less noise. Defensible release decisions.</strong>
+</p>
 
 ---
 
-## Why it matters
+Release Light is a release readiness engine that turns quality signals, risk data, and checklists into a single, transparent Go / Conditional Go / No-Go recommendation.
 
-Most release decisions still rely on incomplete information, scattered reports, or last-minute discussions. Release Light gives teams a single, explainable signal so they can ship with confidence and defend the decision later.
+It is built for QA Leads and Engineering Managers who need objective, evidence-based release decisions instead of gut feeling or last-minute discussions.
 
-Built from real release ownership experience as a QA Lead & Project Manager.
+![Dashboard](screenshots/dashboard-go-professional.jpg)
+
+## Why Release Light
+
+Release decisions are still too often based on incomplete information, scattered reports, or verbal consensus. When something goes wrong, it is difficult to explain why the release was approved.
+
+Release Light gives teams a single, explainable signal they can defend later. Critical issues automatically block the release. Everything else is scored transparently.
 
 ## Key Capabilities
 
-- **Explainable readiness score** (0–100) with clear thresholds
+- **Explainable readiness score** (0–100)
 - Hard blockers for critical bugs (automatic NO-GO)
-- Weighted signals: coverage, risks, checklist completeness, performance, test stability
-- Instant visual status (GO / Conditional / No-Go)
-- Exportable evidence summary
-- Pure TypeScript decision engine (testable, auditable, no black box)
+- Weighted signals: coverage, open risks, checklist completeness, performance, test stability
+- Instant visual status with supporting evidence
+- Pure TypeScript decision engine (deterministic, testable, auditable)
 
-## How it works
+## How It Works
 
-1. Feed current quality and risk signals
-2. Engine applies the scoring model and hard rules
-3. Critical issues force NO-GO regardless of score
-4. You get a recommendation + supporting evidence
+1. Provide current quality and risk signals
+2. The engine applies hard rules and the scoring model
+3. Critical issues force an immediate NO-GO
+4. You receive a recommendation plus the evidence that produced it
 
-Detailed analysis: [`docs/decision-mechanism.md`](docs/decision-mechanism.md)
+Detailed analysis of the decision mechanism: [docs/decision-mechanism.md](docs/decision-mechanism.md)
 
 ## Quick Start
 
-**Interactive demo** (no install):
+### Interactive Demo
+
 ```bash
 open index.html
 ```
-Switch between Healthy (GO), Conditional, and Critical Bugs (NO-GO) scenarios. The score and evidence update live.
 
-**Run the TypeScript engine:**
+No installation required. Switch between Healthy, Conditional, and Critical Bugs scenarios. Score and evidence update live.
+
+### Run the Engine
+
 ```bash
 npm install
 npx ts-node src/index.ts
 ```
 
-## Scoring Model (summary)
+## Scoring Model
 
-| Signal              | Impact                  |
-|---------------------|-------------------------|
-| Critical bugs       | Automatic NO-GO         |
-| Coverage < 80%      | Heavy penalty           |
-| Open high risks     | -10 each                |
-| Checklist score     | Bonus / penalty         |
-| Performance / stability | Smaller adjustments  |
+| Signal | Impact |
+|--------|--------|
+| Critical bugs | Automatic NO-GO |
+| Coverage < 80% | Heavy penalty |
+| Open high risks | −10 each |
+| Checklist score | Bonus / penalty relative to 80% |
+| Performance / stability | Smaller adjustments |
 
 **Thresholds**
+
 - ≥ 90 → **GO**
 - 75–89 → **CONDITIONAL GO**
 - < 75 → **NO-GO**
 
-Full details in `docs/scoring.md`.
+Full model: [docs/scoring.md](docs/scoring.md)
 
 ## Examples
 
-Healthy release (coverage 92%, clean risks, strong checklist) → **GO** (score 92).
+| Scenario | Result |
+|----------|--------|
+| Coverage 92%, no high risks, strong checklist | **GO** (score ~92) |
+| Any critical bugs open | **NO-GO** (score 0) |
+| Coverage 76% + 1 high risk | **CONDITIONAL GO** |
 
-Open critical bugs → **NO-GO** (score forced to 0).
-
-Borderline coverage + open high risk → **CONDITIONAL GO** with explicit residual risks.
-
-## Who it's for
+## Who It Is For
 
 - QA Leads who own release quality and need defensible decisions
-- Engineering Managers who want less last-minute surprise
-- Teams moving from "hope-based" to evidence-based releases
+- Engineering Managers who want fewer last-minute surprises
+- Teams moving from hope-based to evidence-based releases
+
+## Project Structure
+
+```
+src/           Decision engine and supporting modules
+index.html     Interactive demo
+docs/          Scoring model and decision analysis
+examples/      Sample inputs and scenarios
+screenshots/   Product visuals
+```
 
 ## Roadmap
 
 - Slack / Teams notifications
-- Jira & Linear integration
+- Jira and Linear integration
 - Historical trend comparison
 - AI-generated risk commentary
 - CI/CD gate plugin
 
+## License
+
+MIT
+
 ---
 
 **Naz Tekinalp**  
-QA Lead & Project Manager — AI-native quality engineering, release ownership, and practical process design.
+QA Lead & Project Manager — AI-native quality engineering and release ownership.
