@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a"/>
+      <stop offset="100%" style="stop-color:#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect x="60" y="50" width="1480" height="800" rx="24" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <text x="100" y="120" font-family="Inter, system-ui, sans-serif" font-size="36" font-weight="700" fill="#f8fafc">Release Light</text>
+  <text x="100" y="160" font-family="Inter, system-ui" font-size="18" fill="#94a3b8">Clear signal · Less noise · Better decisions</text>
+  
+  <rect x="100" y="200" width="340" height="200" rx="16" fill="#1f2937"/>
+  <text x="130" y="250" font-family="Inter" font-size="14" fill="#9ca3af" letter-spacing="1">READINESS SCORE</text>
+  <text x="130" y="340" font-family="Inter" font-size="80" font-weight="800" fill="#22c55e">92</text>
+  <text x="280" y="310" font-family="Inter" font-size="20" font-weight="600" fill="#22c55e">GO</text>
+  
+  <rect x="470" y="200" width="340" height="200" rx="16" fill="#1f2937"/>
+  <text x="500" y="250" font-family="Inter" font-size="14" fill="#9ca3af">DECISION</text>
+  <text x="500" y="330" font-family="Inter" font-size="42" font-weight="700" fill="#22c55e">GO</text>
+  <text x="500" y="365" font-family="Inter" font-size="15" fill="#86efac">All signals healthy</text>
+  
+  <rect x="840" y="200" width="340" height="200" rx="16" fill="#1f2937"/>
+  <text x="870" y="250" font-family="Inter" font-size="14" fill="#9ca3af">BLOCKERS</text>
+  <text x="870" y="330" font-family="Inter" font-size="56" font-weight="700" fill="#22c55e">0</text>
+  
+  <rect x="100" y="430" width="1080" height="360" rx="16" fill="#1f2937"/>
+  <text x="130" y="480" font-family="Inter" font-size="20" font-weight="600" fill="#f8fafc">Supporting Evidence</text>
+  <text x="130" y="540" font-family="Inter" font-size="16" fill="#d1d5db">✓  Coverage 92% meets target</text>
+  <text x="130" y="580" font-family="Inter" font-size="16" fill="#d1d5db">✓  Checklist score 95% (+3)</text>
+  <text x="130" y="620" font-family="Inter" font-size="16" fill="#d1d5db">✓  Performance checks green</text>
+  <text x="130" y="660" font-family="Inter" font-size="16" fill="#d1d5db">✓  Test stability 99%</text>
+  <text x="130" y="700" font-family="Inter" font-size="16" fill="#d1d5db">✓  0 high risks open</text>
+</svg>
