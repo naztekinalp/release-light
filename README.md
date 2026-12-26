@@ -15,6 +15,8 @@ It turns quality signals, risk data, and checklists into a single, transparent G
 
 ## Screenshots
 
+![Strong GO Dashboard](screenshots/dashboard-strong.svg)
+
 ![GO Dashboard](screenshots/dashboard-go.svg)
 
 ![NO-GO Example](screenshots/nogo-example.svg)
