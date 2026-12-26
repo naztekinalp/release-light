@@ -13,7 +13,11 @@ It turns quality signals, risk data, and checklists into a single, transparent G
 
 ---
 
-![Dashboard](screenshots/dashboard.svg)
+## Screenshots
+
+![GO Dashboard](screenshots/dashboard-go.svg)
+
+![NO-GO Example](screenshots/nogo-example.svg)
 
 ---
 
@@ -69,8 +73,40 @@ See `docs/scoring.md` for full details.
 
 ## Examples
 
-- `examples/sample-input.json` — healthy release (GO)
-- `examples/no-go.json` — blocked release
+### Healthy Release (GO)
+
+Input (`examples/sample-input.json`):
+```json
+{
+  "criticalBugs": 0,
+  "coverage": 92,
+  "openHighRisks": 0,
+  "checklistScore": 95,
+  "performanceGreen": true,
+  "testStability": 99
+}
+```
+
+**Result:** Score 92 → **GO** — All signals healthy.
+
+### Blocked Release (NO-GO)
+
+Input (`examples/no-go.json`):
+```json
+{
+  "criticalBugs": 2,
+  "coverage": 95,
+  "openHighRisks": 0,
+  "checklistScore": 100,
+  "performanceGreen": true
+}
+```
+
+**Result:** Automatic **NO-GO** (score 0) because of critical bugs.
+
+### Conditional Release
+
+Coverage at 75%, one high risk open → Score between 75-89 → **CONDITIONAL GO** with known risks.
 
 ## Project Structure
 

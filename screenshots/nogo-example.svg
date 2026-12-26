@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+  <rect width="1200" height="600" fill="#0f172a"/>
+  <rect x="40" y="30" width="1120" height="540" rx="16" fill="#1e293b"/>
+  <text x="70" y="80" font-family="system-ui" font-size="28" font-weight="700" fill="#f8fafc">Release Light — NO-GO</text>
+  <rect x="70" y="120" width="300" height="140" rx="12" fill="#7f1d1d"/>
+  <text x="90" y="170" font-family="system-ui" font-size="14" fill="#fecaca">DECISION</text>
+  <text x="90" y="220" font-family="system-ui" font-size="40" font-weight="700" fill="#ef4444">NO-GO</text>
+  <text x="70" y="300" font-family="system-ui" font-size="16" fill="#fca5a5">Critical bugs are open — automatic blocker</text>
+  <text x="70" y="340" font-family="system-ui" font-size="15" fill="#cbd5e1">• 2 critical bugs must be resolved</text>
+  <text x="70" y="370" font-family="system-ui" font-size="15" fill="#cbd5e1">• Score forced to 0</text>
+</svg>

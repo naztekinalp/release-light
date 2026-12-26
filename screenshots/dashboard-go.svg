@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#0f172a"/>
+  <rect x="40" y="40" width="1120" height="620" rx="16" fill="#1e293b"/>
+  <text x="70" y="90" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#f8fafc">Release Light — Dashboard</text>
+  <text x="70" y="125" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Clear signal. Less noise.</text>
+  
+  <!-- Score card -->
+  <rect x="70" y="160" width="280" height="160" rx="12" fill="#334155"/>
+  <text x="90" y="200" font-family="system-ui" font-size="14" fill="#cbd5e1">READINESS SCORE</text>
+  <text x="90" y="260" font-family="system-ui" font-size="64" font-weight="700" fill="#22c55e">92</text>
+  <text x="200" y="250" font-family="system-ui" font-size="18" fill="#22c55e">GO</text>
+  
+  <!-- Decision -->
+  <rect x="370" y="160" width="280" height="160" rx="12" fill="#334155"/>
+  <text x="390" y="200" font-family="system-ui" font-size="14" fill="#cbd5e1">DECISION</text>
+  <text x="390" y="250" font-family="system-ui" font-size="32" font-weight="700" fill="#22c55e">GO</text>
+  <text x="390" y="285" font-family="system-ui" font-size="14" fill="#86efac">All signals healthy</text>
+  
+  <!-- Blockers -->
+  <rect x="670" y="160" width="280" height="160" rx="12" fill="#334155"/>
+  <text x="690" y="200" font-family="system-ui" font-size="14" fill="#cbd5e1">BLOCKERS</text>
+  <text x="690" y="250" font-family="system-ui" font-size="36" font-weight="700" fill="#22c55e">0</text>
+  <text x="690" y="285" font-family="system-ui" font-size="14" fill="#94a3b8">No critical issues</text>
+  
+  <!-- Details -->
+  <rect x="70" y="340" width="880" height="280" rx="12" fill="#1e293b" stroke="#334155"/>
+  <text x="90" y="380" font-family="system-ui" font-size="18" font-weight="600" fill="#f8fafc">Supporting Evidence</text>
+  <text x="90" y="420" font-family="system-ui" font-size="15" fill="#cbd5e1">✓ Coverage 92% meets target</text>
+  <text x="90" y="450" font-family="system-ui" font-size="15" fill="#cbd5e1">✓ Checklist score 95% (+3)</text>
+  <text x="90" y="480" font-family="system-ui" font-size="15" fill="#cbd5e1">✓ Performance checks green</text>
+  <text x="90" y="510" font-family="system-ui" font-size="15" fill="#cbd5e1">✓ Test stability 99%</text>
+  <text x="90" y="540" font-family="system-ui" font-size="15" fill="#cbd5e1">✓ 0 high risks open</text>
+</svg>
