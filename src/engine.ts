@@ -1,3 +1,5 @@
+import { ScoringConfig, defaultConfig } from './config';
+
 export interface ReleaseInput {
   criticalBugs: number;
   coverage: number;
@@ -5,7 +7,7 @@ export interface ReleaseInput {
   checklistScore: number;
   performanceGreen: boolean;
   openMediumRisks?: number;
-  testStability?: number; // 0-100
+  testStability?: number;
 }
 
 export interface ReleaseResult {
@@ -15,7 +17,10 @@ export interface ReleaseResult {
   details: string[];
 }
 
-export function evaluateRelease(input: ReleaseInput): ReleaseResult {
+export function evaluateRelease(
+  input: ReleaseInput,
+  config: ScoringConfig = defaultConfig
+): ReleaseResult {
   const {
     criticalBugs,
     coverage,
@@ -28,7 +33,7 @@ export function evaluateRelease(input: ReleaseInput): ReleaseResult {
 
   const details: string[] = [];
 
-  // Hard blockers
+  // Hard blockers always take precedence
   if (criticalBugs > 0) {
     return {
       decision: 'NO-GO',
@@ -40,42 +45,42 @@ export function evaluateRelease(input: ReleaseInput): ReleaseResult {
 
   let score = 100;
 
-  // Coverage penalty
-  if (coverage < 80) {
-    const penalty = Math.round((80 - coverage) * 0.8);
+  // Coverage
+  if (coverage < config.coverageTarget) {
+    const penalty = Math.round((config.coverageTarget - coverage) * config.coveragePenaltyMultiplier);
     score -= penalty;
-    details.push(`Coverage ${coverage}% is below 80% target (-${penalty})`);
+    details.push(`Coverage ${coverage}% is below ${config.coverageTarget}% target (-${penalty})`);
   } else {
     details.push(`Coverage ${coverage}% meets target`);
   }
 
-  // Risk penalties
+  // Risks
   if (openHighRisks > 0) {
-    const penalty = openHighRisks * 10;
+    const penalty = openHighRisks * config.highRiskPenalty;
     score -= penalty;
     details.push(`${openHighRisks} high risk(s) open (-${penalty})`);
   }
 
   if (openMediumRisks > 0) {
-    const penalty = openMediumRisks * 4;
+    const penalty = openMediumRisks * config.mediumRiskPenalty;
     score -= penalty;
     details.push(`${openMediumRisks} medium risk(s) open (-${penalty})`);
   }
 
-  // Checklist bonus/penalty
-  const checklistDelta = Math.round((checklistScore - 80) * 0.25);
+  // Checklist
+  const checklistDelta = Math.round((checklistScore - config.checklistBaseline) * config.checklistWeight);
   score += checklistDelta;
   details.push(`Checklist score ${checklistScore}% (${checklistDelta >= 0 ? '+' : ''}${checklistDelta})`);
 
   // Performance
   if (!performanceGreen) {
-    score -= 8;
-    details.push('Performance checks are not green (-8)');
+    score -= config.performancePenalty;
+    details.push(`Performance checks are not green (-${config.performancePenalty})`);
   }
 
   // Test stability
-  if (testStability < 95) {
-    const penalty = Math.round((95 - testStability) * 0.4);
+  if (testStability < config.stabilityTarget) {
+    const penalty = Math.round((config.stabilityTarget - testStability) * config.stabilityPenaltyMultiplier);
     score -= penalty;
     details.push(`Test stability ${testStability}% (-${penalty})`);
   }
@@ -85,10 +90,10 @@ export function evaluateRelease(input: ReleaseInput): ReleaseResult {
   let decision: ReleaseResult['decision'] = 'NO-GO';
   let reason = 'Score below threshold';
 
-  if (score >= 90) {
+  if (score >= config.goThreshold) {
     decision = 'GO';
     reason = 'All signals healthy';
-  } else if (score >= 75) {
+  } else if (score >= config.conditionalThreshold) {
     decision = 'CONDITIONAL GO';
     reason = 'Acceptable with known risks';
   }
