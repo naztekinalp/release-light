@@ -13,6 +13,10 @@ It turns quality signals, risk data, and checklists into a single, transparent G
 
 ---
 
+![Dashboard](screenshots/dashboard.svg)
+
+---
+
 ## Why Release Light
 
 Release decisions are still too often based on incomplete information or gut feeling. Release Light gives teams a clear, evidence-based signal so they can ship with confidence — without the noise.
@@ -77,6 +81,7 @@ src/
 index.html       # Visual demo
 docs/            # Scoring, checklist, how-to
 examples/        # Sample inputs
+screenshots/     # Product visuals
 ```
 
 ## Roadmap
