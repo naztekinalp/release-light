@@ -68,5 +68,17 @@ Or enable GitHub Pages for a live demo in one click.
 
 ---
 
-**Built by Naz Tekinalp**  
+## About the Author
+
+**Naz Tekinalp**  
 QA Lead & Project Manager focused on AI-native quality engineering.
+
+Currently:
+- Leading a Software QA team as Team Lead
+- Applying Scrum and project management practices in delivery
+- Owning release management and the full delivery process end-to-end
+- Working on low-code / no-code products with AI-native and vibe-coding workflows
+- Exploring AI-first QA approaches and AI-assisted development (Claude Code, etc.)
+- Studying Engineering Management (Master's)
+
+I build tools like Release Light to bring clearer, evidence-based decision making into quality and release processes.
