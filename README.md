@@ -28,6 +28,7 @@ Release Light gives teams a single, explainable signal they can defend later. Cr
 
 - **Explainable readiness score** (0–100)
 - Hard blockers for critical bugs (automatic NO-GO)
+- **Configurable scoring model** (weights and thresholds per team)
 - Weighted signals: coverage, open risks, checklist completeness, performance, test stability
 - Instant visual status with supporting evidence
 - Pure TypeScript decision engine (deterministic, testable, auditable)
@@ -35,11 +36,11 @@ Release Light gives teams a single, explainable signal they can defend later. Cr
 ## How It Works
 
 1. Provide current quality and risk signals
-2. The engine applies hard rules and the scoring model
+2. The engine applies hard rules and the scoring model (default or custom)
 3. Critical issues force an immediate NO-GO
 4. You receive a recommendation plus the evidence that produced it
 
-Detailed analysis of the decision mechanism: [docs/decision-mechanism.md](docs/decision-mechanism.md)
+Detailed analysis: [docs/decision-mechanism.md](docs/decision-mechanism.md)
 
 ## Quick Start
 
@@ -58,17 +59,32 @@ npm install
 npx ts-node src/index.ts
 ```
 
+### Custom Scoring (optional)
+
+Pass a team-specific config instead of the default:
+
+```ts
+import { evaluateRelease } from './src/engine';
+import teamConfig from './examples/team-config.json';
+
+const result = evaluateRelease(input, teamConfig);
+```
+
+See `examples/team-config.json` for a stricter example.
+
 ## Scoring Model
 
-| Signal | Impact |
-|--------|--------|
+Default thresholds and weights can be overridden per team.
+
+| Signal | Default Impact |
+|--------|----------------|
 | Critical bugs | Automatic NO-GO |
 | Coverage < 80% | Heavy penalty |
 | Open high risks | −10 each |
 | Checklist score | Bonus / penalty relative to 80% |
 | Performance / stability | Smaller adjustments |
 
-**Thresholds**
+**Default Thresholds**
 
 - ≥ 90 → **GO**
 - 75–89 → **CONDITIONAL GO**
@@ -93,10 +109,10 @@ Full model: [docs/scoring.md](docs/scoring.md)
 ## Project Structure
 
 ```
-src/           Decision engine and supporting modules
+src/           Decision engine, config, and supporting modules
 index.html     Interactive demo
 docs/          Scoring model and decision analysis
-examples/      Sample inputs and scenarios
+examples/      Sample inputs, scenarios, and team configs
 screenshots/   Product visuals
 ```
 
