@@ -1,0 +1,19 @@
+{
+  "name": "release-light",
+  "version": "1.0.0",
+  "description": "AI-assisted release readiness. Clear signal, less noise.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "demo": "open index.html"
+  },
+  "keywords": ["release", "qa", "readiness", "ai", "quality"],
+  "author": "Naz Tekinalp",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "ts-node": "^10.9.2",
+    "@types/node": "^20.0.0"
+  }
+}
