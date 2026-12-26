@@ -43,6 +43,8 @@ Built from real release ownership experience as a QA Lead & Project Manager.
 3. Critical issues force NO-GO regardless of score
 4. You get a recommendation + supporting evidence
 
+Detailed analysis: [`docs/decision-mechanism.md`](docs/decision-mechanism.md)
+
 ## Quick Start
 
 **Interactive demo** (no install):
