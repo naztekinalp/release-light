@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#0f172a"/>
+  <text x="40" y="50" fill="#e2e8f0" font-size="24" font-family="system-ui">Release Light</text>
+  <circle cx="200" cy="220" r="80" fill="none" stroke="#22c55e" stroke-width="12"/>
+  <text x="200" y="230" text-anchor="middle" fill="#22c55e" font-size="36" font-family="system-ui">92</text>
+  <rect x="340" y="140" width="180" height="80" rx="8" fill="#1e293b"/>
+  <text x="360" y="175" fill="#22c55e" font-size="18" font-family="system-ui">GO</text>
+  <text x="360" y="200" fill="#94a3b8" font-size="14" font-family="system-ui">Ready to ship</text>
+  <rect x="340" y="240" width="180" height="80" rx="8" fill="#1e293b"/>
+  <text x="360" y="275" fill="#e2e8f0" font-size="16" font-family="system-ui">Coverage 88%</text>
+  <text x="360" y="300" fill="#94a3b8" font-size="14" font-family="system-ui">0 critical bugs</text>
+</svg>
