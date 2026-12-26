@@ -1,22 +1,151 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Release Light</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Release Light — Clear Signal</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+  </style>
 </head>
-<body class="bg-gray-950 min-h-screen flex items-center justify-center text-white">
-  <div class="bg-gray-900 p-8 rounded-2xl shadow-2xl max-w-md w-full text-center border border-gray-800">
-    <h1 class="text-2xl font-semibold mb-1 tracking-tight">Release Light</h1>
-    <p class="text-sm text-gray-400 mb-6">Clear signal. Less noise.</p>
-    <div class="text-6xl font-bold text-emerald-400 my-4">92</div>
-    <div class="text-xl font-semibold text-emerald-300 mb-6">GO</div>
-    <div class="text-sm text-gray-400 space-y-2 text-left">
-      <div>✅ Critical bugs: 0</div>
-      <div>✅ Coverage: 88%</div>
-      <div>⚠️ Open risks: 2 (low)</div>
-      <div>✅ Checklist: 18/18</div>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div class="max-w-4xl mx-auto p-6">
+    <header class="mb-8">
+      <h1 class="text-3xl font-semibold tracking-tight">Release Light</h1>
+      <p class="text-slate-400 mt-1">Clear signal. Less noise. Defensible decisions.</p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <div class="text-xs uppercase tracking-wider text-slate-500 mb-2">Readiness Score</div>
+        <div id="score" class="text-6xl font-bold text-emerald-400">92</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <div class="text-xs uppercase tracking-wider text-slate-500 mb-2">Decision</div>
+        <div id="decision" class="text-3xl font-semibold text-emerald-300">GO</div>
+        <div id="reason" class="text-sm text-slate-400 mt-2">All signals healthy</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <div class="text-xs uppercase tracking-wider text-slate-500 mb-2">Blockers</div>
+        <div id="blockers" class="text-4xl font-bold text-emerald-400">0</div>
+      </div>
     </div>
-    <button class="mt-6 bg-emerald-500 hover:bg-emerald-400 text-black px-6 py-2 rounded-lg font-medium">Export Summary</button>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 mb-6">
+      <h2 class="text-lg font-medium mb-4">Supporting Evidence</h2>
+      <ul id="details" class="space-y-2 text-sm text-slate-300"></ul>
+    </div>
+
+    <div class="flex flex-wrap gap-3">
+      <button onclick="loadScenario('go')" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-medium">Healthy Release (GO)</button>
+      <button onclick="loadScenario('conditional')" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-lg text-sm font-medium">Conditional</button>
+      <button onclick="loadScenario('nogo')" class="bg-rose-600 hover:bg-rose-500 text-white px-4 py-2 rounded-lg text-sm font-medium">Critical Bugs (NO-GO)</button>
+    </div>
   </div>
+
+  <script>
+    const scenarios = {
+      go: {
+        criticalBugs: 0,
+        coverage: 92,
+        openHighRisks: 0,
+        checklistScore: 95,
+        performanceGreen: true,
+        testStability: 99
+      },
+      conditional: {
+        criticalBugs: 0,
+        coverage: 76,
+        openHighRisks: 1,
+        checklistScore: 82,
+        performanceGreen: true,
+        testStability: 94
+      },
+      nogo: {
+        criticalBugs: 2,
+        coverage: 90,
+        openHighRisks: 0,
+        checklistScore: 100,
+        performanceGreen: true,
+        testStability: 100
+      }
+    };
+
+    function evaluate(input) {
+      const details = [];
+      if (input.criticalBugs > 0) {
+        return {
+          decision: 'NO-GO',
+          score: 0,
+          reason: 'Critical bugs are open',
+          details: [`${input.criticalBugs} critical bug(s) must be resolved`],
+          blockers: input.criticalBugs
+        };
+      }
+
+      let score = 100;
+      if (input.coverage < 80) {
+        const penalty = Math.round((80 - input.coverage) * 0.8);
+        score -= penalty;
+        details.push(`Coverage ${input.coverage}% below target (-${penalty})`);
+      } else {
+        details.push(`Coverage ${input.coverage}% meets target`);
+      }
+
+      if (input.openHighRisks > 0) {
+        const penalty = input.openHighRisks * 10;
+        score -= penalty;
+        details.push(`${input.openHighRisks} high risk(s) open (-${penalty})`);
+      }
+
+      const checklistDelta = Math.round((input.checklistScore - 80) * 0.25);
+      score += checklistDelta;
+      details.push(`Checklist ${input.checklistScore}% (${checklistDelta >= 0 ? '+' : ''}${checklistDelta})`);
+
+      if (!input.performanceGreen) {
+        score -= 8;
+        details.push('Performance not green (-8)');
+      }
+
+      if (input.testStability < 95) {
+        const penalty = Math.round((95 - input.testStability) * 0.4);
+        score -= penalty;
+        details.push(`Test stability ${input.testStability}% (-${penalty})`);
+      }
+
+      score = Math.max(0, Math.min(100, Math.round(score)));
+
+      let decision = 'NO-GO';
+      let reason = 'Score below threshold';
+      if (score >= 90) {
+        decision = 'GO';
+        reason = 'All signals healthy';
+      } else if (score >= 75) {
+        decision = 'CONDITIONAL GO';
+        reason = 'Acceptable with known risks';
+      }
+
+      return { decision, score, reason, details, blockers: 0 };
+    }
+
+    function loadScenario(key) {
+      const result = evaluate(scenarios[key]);
+      document.getElementById('score').textContent = result.score;
+      document.getElementById('decision').textContent = result.decision;
+      document.getElementById('reason').textContent = result.reason;
+      document.getElementById('blockers').textContent = result.blockers;
+
+      const color = result.decision === 'GO' ? 'text-emerald-400' :
+                    result.decision === 'CONDITIONAL GO' ? 'text-amber-400' : 'text-rose-400';
+      document.getElementById('score').className = `text-6xl font-bold ${color}`;
+      document.getElementById('decision').className = `text-3xl font-semibold ${color.replace('400','300')}`;
+
+      const ul = document.getElementById('details');
+      ul.innerHTML = result.details.map(d => `<li>✓ ${d}</li>`).join('');
+    }
+
+    loadScenario('go');
+  </script>
 </body>
 </html>
