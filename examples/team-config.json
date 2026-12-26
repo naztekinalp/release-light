@@ -1,0 +1,13 @@
+{
+  "coverageTarget": 85,
+  "coveragePenaltyMultiplier": 1.0,
+  "highRiskPenalty": 12,
+  "mediumRiskPenalty": 5,
+  "checklistBaseline": 85,
+  "checklistWeight": 0.3,
+  "performancePenalty": 10,
+  "stabilityTarget": 97,
+  "stabilityPenaltyMultiplier": 0.5,
+  "goThreshold": 92,
+  "conditionalThreshold": 78
+}
