@@ -5,6 +5,7 @@
 ![Release Light](https://img.shields.io/badge/status-production--ready-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![AI](https://img.shields.io/badge/AI-assisted-blueviolet)
+![TypeScript](https://img.shields.io/badge/language-TypeScript-blue)
 
 **Release Light** is an AI-assisted release readiness product built by a **QA Lead & Project Manager focused on AI-native quality engineering**.
 
@@ -14,7 +15,7 @@ It turns quality signals, risk data, and checklists into a single, transparent G
 
 ## Why Release Light
 
-Release decisions are still too often based on incomplete information or gut feeling. Release Light gives teams a clear, evidence-based signal so they can ship with confidence.
+Release decisions are still too often based on incomplete information or gut feeling. Release Light gives teams a clear, evidence-based signal so they can ship with confidence — without the noise.
 
 ## Key Features
 
@@ -23,6 +24,7 @@ Release decisions are still too often based on incomplete information or gut fee
 - Automatic blockers for critical issues
 - Visual dashboard with instant Go / No-Go status
 - Exportable release summaries
+- TypeScript decision engine (explainable and testable)
 - AI-assisted risk commentary (roadmap)
 - Designed for QA Leads, Release Managers, and Engineering Leaders
 
@@ -36,21 +38,46 @@ Release decisions are still too often based on incomplete information or gut fee
 ## Quick Start
 
 ```bash
-# Open the demo
+# Demo (no install)
 open index.html
-```
 
-Or enable GitHub Pages for a live demo in one click.
+# Or run the engine
+npm install
+npx ts-node src/index.ts
+```
 
 ## Scoring Model
 
 | Signal              | Weight | Effect                  |
 |---------------------|--------|-------------------------|
-| Critical bugs       | High   | Automatic NO-GO         |
-| Coverage < 70%      | High   | Heavy penalty           |
-| Open high risks     | Medium | Penalty                 |
+| Critical bugs       | Blocking | Automatic NO-GO       |
+| Coverage < 80%      | High   | Heavy penalty           |
+| Open high risks     | Medium | -10 per risk            |
 | Checklist complete  | Medium | Bonus                   |
-| Performance green   | Low    | Small bonus             |
+| Performance green   | Low    | Small bonus / penalty   |
+
+**Thresholds**
+- ≥ 90 → **GO**
+- 75–89 → **CONDITIONAL GO**
+- < 75 → **NO-GO**
+
+See `docs/scoring.md` for full details.
+
+## Examples
+
+- `examples/sample-input.json` — healthy release (GO)
+- `examples/no-go.json` — blocked release
+
+## Project Structure
+
+```
+src/
+  engine.ts      # Decision logic
+  index.ts       # Entry point
+index.html       # Visual demo
+docs/            # Scoring, checklist, how-to
+examples/        # Sample inputs
+```
 
 ## Roadmap
 
