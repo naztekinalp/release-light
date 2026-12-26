@@ -1,0 +1,9 @@
+{
+  "feature": "Payment Retry",
+  "criticalBugs": 0,
+  "coverage": 74,
+  "openHighRisks": 2,
+  "checklistScore": 80,
+  "performanceGreen": true,
+  "notes": "Idempotency under concurrent retries not fully covered"
+}
