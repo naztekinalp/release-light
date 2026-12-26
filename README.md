@@ -6,7 +6,9 @@
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![AI](https://img.shields.io/badge/AI-assisted-blueviolet)
 
-**Release Light** is an AI-assisted release readiness product. It turns quality signals, risk data, and checklists into a single, transparent Go / Conditional Go / No-Go recommendation.
+**Release Light** is an AI-assisted release readiness product built by a **QA Lead & Project Manager focused on AI-native quality engineering**.
+
+It turns quality signals, risk data, and checklists into a single, transparent Go / Conditional Go / No-Go recommendation.
 
 ---
 
@@ -66,4 +68,5 @@ Or enable GitHub Pages for a live demo in one click.
 
 ---
 
-**Built by Naz Tekinalp** — QA Lead & Project Manager focused on AI-native quality engineering.
+**Built by Naz Tekinalp**  
+QA Lead & Project Manager focused on AI-native quality engineering.
