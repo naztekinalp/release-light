@@ -78,7 +78,7 @@ Currently at **Kuika** (QA Lead & Project Manager):
 - Established delivery processes, Git practices, and release governance from the ground up
 - Driving AI-native engineering (Claude Code, AI agent frameworks, PR impact analysis)
 - Building on low-code and AI app-generation platforms with vibe-coding workflows
-- Facilitating Scrum and coaching the team on Agile practices
+- Facilitating Scrum ceremonies and Agile practices
 - Studying Engineering Management (Master's)
 
 Previously QA Lead / Scrum Master across global e-commerce projects (Salesforce & SAP Commerce Cloud) at EPAM.
