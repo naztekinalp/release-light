@@ -72,15 +72,3 @@ Or enable GitHub Pages for a live demo in one click.
 
 **Naz Tekinalp**  
 QA Lead & Project Manager focused on AI-native quality engineering.
-
-Currently at **Kuika** (QA Lead & Project Manager):
-- Leading the QA team and owning end-to-end delivery and release management
-- Established delivery processes, Git practices, and release governance from the ground up
-- Driving AI-native engineering (Claude Code, AI agent frameworks, PR impact analysis)
-- Building on low-code and AI app-generation platforms with vibe-coding workflows
-- Facilitating Scrum ceremonies and Agile practices
-- Studying Engineering Management (Master's)
-
-Previously QA Lead / Scrum Master across global e-commerce projects (Salesforce & SAP Commerce Cloud) at EPAM.
-
-I build tools like Release Light to bring clearer, evidence-based decision making into quality and release processes.
