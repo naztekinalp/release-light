@@ -1,4 +1,5 @@
 import { evaluateRelease } from './engine';
+import { ScoringConfig, defaultConfig } from './config';
 
 describe('evaluateRelease', () => {
   it('returns NO-GO when critical bugs exist', () => {
@@ -52,5 +53,41 @@ describe('evaluateRelease', () => {
 
     expect(result.score).toBeLessThan(75);
     expect(result.decision).toBe('NO-GO');
+  });
+});
+
+describe('evaluateRelease with a custom config', () => {
+  it('applies stricter team thresholds to the same signals', () => {
+    const input = {
+      criticalBugs: 0,
+      coverage: 82,
+      openHighRisks: 1,
+      checklistScore: 85,
+      performanceGreen: true,
+      testStability: 98,
+    };
+
+    // Mirrors examples/team-config.json
+    const strictConfig: ScoringConfig = {
+      ...defaultConfig,
+      coverageTarget: 85,
+      coveragePenaltyMultiplier: 1.0,
+      highRiskPenalty: 12,
+      checklistBaseline: 85,
+      checklistWeight: 0.3,
+      stabilityTarget: 97,
+      goThreshold: 92,
+      conditionalThreshold: 78,
+    };
+
+    const defaultResult = evaluateRelease(input);
+    const strictResult = evaluateRelease(input, strictConfig);
+
+    expect(defaultResult.decision).toBe('GO');
+    expect(defaultResult.score).toBe(91);
+
+    expect(strictResult.decision).toBe('CONDITIONAL GO');
+    expect(strictResult.score).toBe(85);
+    expect(strictResult.details).toContain('Coverage 82% is below 85% target (-3)');
   });
 });
