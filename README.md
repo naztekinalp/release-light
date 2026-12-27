@@ -1,7 +1,7 @@
 # Release Light
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-production--ready-brightgreen" alt="Status">
+  <img src="https://img.shields.io/badge/status-working-brightgreen" alt="Status">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="License">
   <img src="https://img.shields.io/badge/TypeScript-blue" alt="TypeScript">
 </p>
@@ -16,7 +16,9 @@ Release Light is a release readiness engine that turns quality signals, risk dat
 
 It is built for QA Leads and Engineering Managers who need objective, evidence-based release decisions instead of gut feeling or last-minute discussions.
 
-![Dashboard](screenshots/dashboard-go-professional.jpg)
+![Concept Dashboard](screenshots/dashboard-go-professional.jpg)
+
+*Concept design — not a live production screenshot.*
 
 ## Why Release Light
 
@@ -26,9 +28,9 @@ Release Light gives teams a single, explainable signal they can defend later. Cr
 
 ## Key Capabilities
 
-- **Explainable readiness score** (0–100)
+- Explainable readiness score (0–100)
 - Hard blockers for critical bugs (automatic NO-GO)
-- **Configurable scoring model** (weights and thresholds per team)
+- Configurable scoring model (weights and thresholds per team)
 - Weighted signals: coverage, open risks, checklist completeness, performance, test stability
 - Instant visual status with supporting evidence
 - Pure TypeScript decision engine (deterministic, testable, auditable)
@@ -57,6 +59,12 @@ No installation required. Switch between Healthy, Conditional, and Critical Bugs
 ```bash
 npm install
 npx ts-node src/index.ts
+```
+
+### Tests
+
+```bash
+npm test
 ```
 
 ### Custom Scoring (optional)
@@ -113,7 +121,7 @@ src/           Decision engine, config, and supporting modules
 index.html     Interactive demo
 docs/          Scoring model and decision analysis
 examples/      Sample inputs, scenarios, and team configs
-screenshots/   Product visuals
+screenshots/   Concept visuals
 ```
 
 ## Roadmap
@@ -131,4 +139,4 @@ MIT
 ---
 
 **Naz Tekinalp**  
-QA Lead & Project Manager — AI-native quality engineering and release ownership.
+QA Lead & Project Manager — quality engineering and release ownership.
