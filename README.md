@@ -1,6 +1,7 @@
 # Release Light
 
 <p align="center">
+  <img src="https://github.com/naztekinalp/release-light/actions/workflows/ci.yml/badge.svg" alt="CI">
   <img src="https://img.shields.io/badge/status-working-brightgreen" alt="Status">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="License">
   <img src="https://img.shields.io/badge/TypeScript-blue" alt="TypeScript">
@@ -20,11 +21,11 @@ It is built for QA Leads and Engineering Managers who need objective, evidence-b
 
 *Concept design — not a live production screenshot.*
 
-## Why Release Light
+## Why I Built This
 
-Release decisions are still too often based on incomplete information, scattered reports, or verbal consensus. When something goes wrong, it is difficult to explain why the release was approved.
+I kept seeing the same pattern: teams had coverage reports, bug lists, and risk registers, but the actual release decision still happened in a last-minute meeting. When something went wrong later, it was hard to reconstruct why the release had been approved.
 
-Release Light gives teams a single, explainable signal they can defend later. Critical issues automatically block the release. Everything else is scored transparently.
+I wanted a small, explicit model that forces the critical blockers to surface and makes the rest of the score explainable. The interactive demo and TypeScript engine are the result of that. It is deliberately simple so it can be read, tested, and argued with.
 
 ## Key Capabilities
 
